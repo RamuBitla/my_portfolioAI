@@ -1,0 +1,71 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Portfolio{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        dark: {
+                            50: '#e6e8ec',
+                            100: '#b3b8c4',
+                            200: '#80899d',
+                            300: '#4d5975',
+                            400: '#262f47',
+                            500: '#0a1929',
+                            600: '#091223',
+                            700: '#070d1c',
+                            800: '#050915',
+                            900: '#02040a',
+                        },
+                        card: {
+                            DEFAULT: '#112240',
+                            light: '#1a2f4a',
+                        },
+                        accent: {
+                            DEFAULT: '#ff6b35',
+                            hover: '#e85d2c',
+                            light: '#ff8c5a',
+                        },
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'main/css/style.css' %}">
+</head>
+<body class="bg-dark-500 text-gray-200 font-sans antialiased">
+
+    {% include 'main/navbar.html' %}
+
+    <main>
+        {% if messages %}
+            <div class="fixed top-20 right-4 z-50 space-y-2">
+                {% for message in messages %}
+                    <div class="bg-card border-l-4 border-accent text-gray-200 px-6 py-3 rounded shadow-lg animate-slide-in max-w-md">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    {% include 'main/footer.html' %}
+
+    <script src="{% static 'main/js/main.js' %}"></script>
+</body>
+</html>
